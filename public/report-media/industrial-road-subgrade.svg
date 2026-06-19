@@ -1,0 +1,8 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#08111E"/>
+  <rect y="520" width="1200" height="200" fill="#243647"/>
+  <path d="M0 472L252 404L510 434L850 354L1200 294V520H0V472Z" fill="#425B6A"/>
+  <rect x="150" y="462" width="898" height="30" rx="15" fill="#83613B"/>
+  <text x="130" y="112" fill="#EDF2FF" font-family="Arial, sans-serif" font-size="34" font-weight="700">Subgrade Preparation</text>
+  <text x="130" y="154" fill="#8BA3BE" font-family="Arial, sans-serif" font-size="22">Ado-Odo Ota Industrial Zone access corridor</text>
+</svg>

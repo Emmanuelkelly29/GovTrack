@@ -1,0 +1,8 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#06101B"/>
+  <rect x="94" y="94" width="1012" height="532" rx="28" fill="#DCE8F1"/>
+  <rect x="130" y="130" width="940" height="460" rx="24" fill="#A7C0D2"/>
+  <path d="M442 360C442 273.963 511.963 204 598 204C684.037 204 754 273.963 754 360C754 446.037 684.037 516 598 516C511.963 516 442 446.037 442 360Z" fill="#0A1628" opacity="0.9"/>
+  <path d="M558 288L683 360L558 432V288Z" fill="#F5A623"/>
+  <text x="132" y="82" fill="#EDF2FF" font-family="Arial, sans-serif" font-size="32" font-weight="700">Video Walkthrough Preview</text>
+</svg>

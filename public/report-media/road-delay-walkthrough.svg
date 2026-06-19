@@ -1,0 +1,9 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#180C0C"/>
+  <path d="M0 560L417 298H816L1200 560V720H0V560Z" fill="#3A2323"/>
+  <path d="M585 720L638 298H680L626 720H585Z" fill="#211515"/>
+  <circle cx="604" cy="360" r="56" fill="#0A1628" stroke="#EF4444" stroke-width="4"/>
+  <path d="M580 330L642 360L580 390V330Z" fill="#EF4444"/>
+  <text x="84" y="114" fill="#FFE4E6" font-family="Arial, sans-serif" font-size="36" font-weight="700">Field Video Preview</text>
+  <text x="84" y="157" fill="#FCA5A5" font-family="Arial, sans-serif" font-size="22">Inspection walkthrough attached to flagged report</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#091523"/>
+  <rect y="506" width="1200" height="214" fill="#2A4355"/>
+  <path d="M192 544H996L914 648H278L192 544Z" fill="#607A89"/>
+  <path d="M236 572H954L892 624H298L236 572Z" fill="#9CB0BC" opacity="0.75"/>
+  <text x="132" y="122" fill="#EDF2FF" font-family="Arial, sans-serif" font-size="34" font-weight="700">Drainage Trenching</text>
+  <text x="132" y="164" fill="#8BA3BE" font-family="Arial, sans-serif" font-size="22">Utility corridor and stormwater channel works</text>
+</svg>

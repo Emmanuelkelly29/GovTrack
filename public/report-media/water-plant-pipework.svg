@@ -1,0 +1,11 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#091523"/>
+  <rect y="522" width="1200" height="198" fill="#274154"/>
+  <rect x="112" y="188" width="980" height="282" rx="24" fill="#CCDCE6"/>
+  <rect x="182" y="254" width="836" height="36" rx="18" fill="#5AA2BF"/>
+  <rect x="182" y="336" width="836" height="36" rx="18" fill="#5AA2BF"/>
+  <rect x="320" y="232" width="40" height="184" rx="20" fill="#2D6A85"/>
+  <rect x="648" y="232" width="40" height="184" rx="20" fill="#2D6A85"/>
+  <text x="118" y="122" fill="#EDF2FF" font-family="Arial, sans-serif" font-size="34" font-weight="700">Pipework Installation</text>
+  <text x="118" y="162" fill="#8BA3BE" font-family="Arial, sans-serif" font-size="22">Raw-water intake and treatment line routing</text>
+</svg>

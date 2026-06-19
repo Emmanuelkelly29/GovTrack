@@ -1,0 +1,8 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#07101B"/>
+  <rect x="90" y="98" width="1020" height="524" rx="30" fill="#CBDDE8"/>
+  <path d="M0 720L294 478H888L1200 720H0Z" fill="#365469"/>
+  <circle cx="602" cy="360" r="56" fill="#0A1628" stroke="#06B6D4" stroke-width="4"/>
+  <path d="M580 330L642 360L580 390V330Z" fill="#06B6D4"/>
+  <text x="112" y="82" fill="#EDF2FF" font-family="Arial, sans-serif" font-size="32" font-weight="700">Survey Walkthrough Preview</text>
+</svg>

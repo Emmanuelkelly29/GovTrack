@@ -1,0 +1,10 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#120A0A"/>
+  <rect y="510" width="1200" height="210" fill="#2A1E1E"/>
+  <path d="M0 430L222 388L561 464L1200 352V510H0V430Z" fill="#5E3A3A"/>
+  <rect x="108" y="465" width="984" height="38" rx="19" fill="#362828"/>
+  <path d="M809 465L949 503H1068L926 465H809Z" fill="#A53030" opacity="0.75"/>
+  <circle cx="1018" cy="145" r="58" fill="#EF4444" opacity="0.9"/>
+  <text x="114" y="126" fill="#FFE4E6" font-family="Arial, sans-serif" font-size="34" font-weight="700">Delay Evidence</text>
+  <text x="114" y="169" fill="#FCA5A5" font-family="Arial, sans-serif" font-size="22">Compaction failure and incomplete shoulder works</text>
+</svg>

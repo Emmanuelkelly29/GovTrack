@@ -1,0 +1,356 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────
+
+enum UserRole {
+  SUPER_ADMIN
+  GOVERNOR
+  GOVERNOR_PA
+  COMMISSIONER
+  COMMISSIONER_PA
+  CONTRACTOR
+  AUDITOR
+  LGA_OFFICER
+}
+
+enum ProjectStatus {
+  PROPOSED
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  NOT_STARTED
+  ONGOING
+  DELAYED
+  SUSPENDED
+  COMPLETED
+  ARCHIVED
+}
+
+enum AlertLevel {
+  GREEN
+  YELLOW
+  RED
+  FLASHING_RED
+}
+
+enum InspectionStatus {
+  PENDING
+  PASSED
+  FAILED
+}
+
+enum FundingSource {
+  STATE_BUDGET
+  FEDERAL_GRANT
+  DONOR
+  PPP
+  LOAN
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum QualityIssue {
+  POOR_QUALITY
+  WRONG_MATERIALS
+  DELAYED
+  UNSAFE_WORK
+}
+
+enum WhistleblowerCategory {
+  ABANDONED
+  CORRUPTION
+  POOR_WORK
+  FRAUD
+  OTHER
+}
+
+enum ReportStatus {
+  RECEIVED
+  INVESTIGATING
+  RESOLVED
+  DISMISSED
+}
+
+// ─── Models ──────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  username     String?  @unique
+  password     String
+  phone        String
+  nin          String?  @unique
+  role         UserRole
+  ministry     String?
+  lga          String?
+  avatarUrl    String?
+  isVerified   Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  twoFAEnabled Boolean  @default(false)
+  twoFASecret  String?
+  lastLogin    DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  governmentId GovernmentId?
+  createdProjects    Project[]   @relation("ProjectCreator")
+  approvedProjects   Project[]   @relation("ProjectApprover")
+  progressReports    ProgressReport[]
+  qualityFlags       QualityFlag[]
+  auditLogs          AuditLog[]
+  notifications      Notification[]
+
+  @@index([email])
+  @@index([username])
+  @@index([role])
+}
+
+model GovernmentId {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id])
+  idType       String
+  idNumber     String
+  issuedDate   DateTime
+  expiryDate   DateTime
+  documentUrl  String
+  verifiedAt   DateTime?
+  createdAt    DateTime @default(now())
+}
+
+model Contractor {
+  id                 String             @id @default(cuid())
+  companyName        String
+  cacNumber          String             @unique
+  taxClearance       String
+  bvn                String             @unique
+  nin                String             @unique
+  email              String             @unique
+  phone              String
+  address            String
+  directorName       String
+  companyProfileUrl  String?
+  performanceScore   Int                @default(50)
+  isVerified         Boolean            @default(false)
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedAt         DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  // Relations
+  projects         Project[]
+  progressReports  ProgressReport[]
+
+  @@index([verificationStatus])
+}
+
+model Project {
+  id                   String          @id @default(cuid())
+  title                String
+  description          String          @db.Text
+  ministry             String
+  lga                  String
+  location             String
+  budget               Decimal         @db.Decimal(18, 2)
+  releasedFunds        Decimal         @default(0) @db.Decimal(18, 2)
+  spentFunds           Decimal         @default(0) @db.Decimal(18, 2)
+  fundingSource        FundingSource
+  startDate            DateTime
+  endDate              DateTime
+  status               ProjectStatus   @default(PROPOSED)
+  completionPercentage Int             @default(0)
+  alertLevel           AlertLevel      @default(GREEN)
+  inspectionStatus     InspectionStatus?
+  latitude             Float?
+  longitude            Float?
+  tags                 String[]
+
+  // Relations
+  contractorId  String?
+  contractor    Contractor? @relation(fields: [contractorId], references: [id])
+  createdById   String
+  createdBy     User        @relation("ProjectCreator", fields: [createdById], references: [id])
+  approvedById  String?
+  approvedBy    User?       @relation("ProjectApprover", fields: [approvedById], references: [id])
+
+  progressReports  ProgressReport[]
+  qualityFlags     QualityFlag[]
+  alerts           Alert[]
+  auditLogs        AuditLog[]
+  documents        Document[]
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([status])
+  @@index([lga])
+  @@index([ministry])
+  @@index([alertLevel])
+  @@index([contractorId])
+}
+
+model ProgressReport {
+  id                 String   @id @default(cuid())
+  projectId          String
+  project            Project  @relation(fields: [projectId], references: [id])
+  contractorId       String?
+  contractor         Contractor? @relation(fields: [contractorId], references: [id])
+  submittedById      String
+  submittedBy        User     @relation(fields: [submittedById], references: [id])
+  reportDate         DateTime
+  percentageComplete Int
+  description        String   @db.Text
+  imageUrls          String[]
+  videoUrls          String[]
+  latitude           Float?
+  longitude          Float?
+  capturedAt         DateTime?
+  // AI Analysis (stored as JSON)
+  aiEstimatedCompletion    Int?
+  aiWorkSpeed              String?
+  aiDaysToComplete         Int?
+  aiAnomalyDetected        Boolean?
+  aiAnomalyDescription     String?
+  aiConfidenceScore        Float?
+  isDuplicate              Boolean @default(false)
+  reviewStatus             String  @default("PENDING_REVIEW")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([projectId])
+  @@index([submittedById])
+}
+
+model QualityFlag {
+  id                  String       @id @default(cuid())
+  projectId           String
+  project             Project      @relation(fields: [projectId], references: [id])
+  raisedById          String
+  raisedBy            User         @relation(fields: [raisedById], references: [id])
+  issue               QualityIssue
+  comment             String       @db.Text
+  contractorResponse  String?      @db.Text
+  isResolved          Boolean      @default(false)
+  resolvedAt          DateTime?
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  @@index([projectId])
+}
+
+model Alert {
+  id           String     @id @default(cuid())
+  projectId    String
+  project      Project    @relation(fields: [projectId], references: [id])
+  level        AlertLevel
+  message      String
+  daysOverdue  Int?
+  isRead       Boolean    @default(false)
+  sentViaEmail Boolean    @default(false)
+  sentViaSMS   Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+
+  @@index([projectId])
+  @@index([level])
+  @@index([isRead])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  title     String
+  message   String
+  type      String   // PROJECT_ALERT, APPROVAL_NEEDED, REPORT_SUBMITTED, SYSTEM
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([isRead])
+}
+
+model Document {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id])
+  name        String
+  url         String
+  type        String   // CONTRACT, DESIGN_DRAWING, APPROVAL, INSPECTION_REPORT, OTHER
+  uploadedById String
+  createdAt   DateTime @default(now())
+
+  @@index([projectId])
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  action       String
+  resourceType String
+  resourceId   String?
+  projectId    String?
+  project      Project? @relation(fields: [projectId], references: [id])
+  details      String   @db.Text
+  ipAddress    String
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([resourceType])
+  @@index([createdAt])
+}
+
+model WhistleblowerReport {
+  id           String                 @id @default(cuid())
+  projectId    String?
+  description  String                 @db.Text
+  category     WhistleblowerCategory
+  evidenceUrls String[]
+  status       ReportStatus           @default(RECEIVED)
+  resolvedAt   DateTime?
+  resolvedNote String?
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+
+  @@index([status])
+  @@index([category])
+}
+
+model WeeklyReport {
+  id          String   @id @default(cuid())
+  weekStart   DateTime
+  weekEnd     DateTime
+  generatedAt DateTime @default(now())
+  // Summary JSON stored as string
+  summary     String   @db.Text
+  pdfUrl      String?
+}
+
+model MonthlyReport {
+  id          String   @id @default(cuid())
+  month       Int
+  year        Int
+  generatedAt DateTime @default(now())
+  summary     String   @db.Text
+  pdfUrl      String?
+
+  @@unique([month, year])
+}

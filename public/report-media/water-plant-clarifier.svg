@@ -1,0 +1,10 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#07131E"/>
+  <rect x="106" y="124" width="988" height="474" rx="28" fill="#D8E8F1"/>
+  <circle cx="406" cy="378" r="152" fill="#7DB9D4"/>
+  <circle cx="406" cy="378" r="116" fill="#BFE2F2"/>
+  <rect x="658" y="244" width="286" height="228" rx="18" fill="#97B4C7"/>
+  <rect x="690" y="274" width="220" height="26" rx="13" fill="#0A1628" opacity="0.6"/>
+  <text x="120" y="94" fill="#EDF2FF" font-family="Arial, sans-serif" font-size="34" font-weight="700">Clarifier Tank Progress</text>
+  <text x="120" y="636" fill="#8BA3BE" font-family="Arial, sans-serif" font-size="22">Sagamu Water Treatment Plant Phase II</text>
+</svg>

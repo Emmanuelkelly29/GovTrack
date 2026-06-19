@@ -1,0 +1,9 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#06101B"/>
+  <rect y="0" width="1200" height="310" fill="#12304B"/>
+  <path d="M0 560L255 430L495 480L711 360L933 435L1200 330V720H0V560Z" fill="#33556A"/>
+  <circle cx="605" cy="362" r="58" fill="#0A1628" stroke="#00C864" stroke-width="4"/>
+  <path d="M579 330L645 362L579 394V330Z" fill="#00C864"/>
+  <text x="88" y="112" fill="#EDF2FF" font-family="Arial, sans-serif" font-size="36" font-weight="700">Site Flythrough Preview</text>
+  <text x="88" y="154" fill="#8BA3BE" font-family="Arial, sans-serif" font-size="22">Attached to the latest school progress update</text>
+</svg>
